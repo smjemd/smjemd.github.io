@@ -2,8 +2,8 @@
 
 English-language, short-form-first video editing portfolio.
 
-This repository is the publication source for GitHub Pages. HTML, CSS and JavaScript are served directly from the root of main; no build is required.
-
-Portfolio media is included with the owner's permission for display here. Third-party components retain their included licenses. No general license to reuse portfolio videos or images is granted.
+Published with GitHub Pages from the root of main. No build is required.
 
 Domain: https://javadcreate.top/
+
+Third-party components retain their included licenses. No general license to reuse portfolio videos or images is granted.

@@ -1,0 +1,86 @@
+const grid = document.getElementById('work-grid');
+const samples = [...(window.portfolioConfig?.samples || []), ...(window.portfolioConfig?.additionalSamples || [])];
+const dialog = document.getElementById('video-dialog');
+const videoContainer = document.getElementById('video-container');
+let activeTrigger = null;
+
+function safeUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  try {
+    const url = new URL(value, location.origin);
+    const allowed = url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === location.origin);
+    return allowed ? url : null;
+  } catch { return null; }
+}
+
+function openVideo(sample, trigger) {
+  const url = safeUrl(sample.url);
+  if (!url) return;
+  activeTrigger = trigger;
+  dialog.classList.toggle('is-vertical', sample.type === 'short');
+  document.getElementById('video-title').textContent = sample.title;
+  let embed = '';
+  if (url.hostname === 'youtu.be') embed = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(url.pathname.slice(1));
+  if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+    const id = url.searchParams.get('v') || url.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];
+    if (id) embed = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id);
+  }
+  if (['vimeo.com', 'www.vimeo.com'].includes(url.hostname)) {
+    const id = url.pathname.match(/^\/(\d+)/)?.[1];
+    if (id) embed = 'https://player.vimeo.com/video/' + id;
+  }
+  videoContainer.replaceChildren();
+  if (embed) {
+    const frame = document.createElement('iframe');
+    frame.src = embed; frame.title = sample.title; frame.allow = 'fullscreen; picture-in-picture'; frame.allowFullscreen = true;
+    videoContainer.append(frame);
+  } else if (/\.(mp4|webm)$/i.test(url.pathname)) {
+    const video = document.createElement('video');
+    video.src = url.href; video.controls = true; video.playsInline = true; video.preload = 'metadata'; video.autoplay = true;
+    video.setAttribute('aria-label', sample.title);
+    const poster = safeUrl(sample.poster); if (poster) video.poster = poster.href;
+    videoContainer.append(video);
+  } else {
+    const link = document.createElement('a'); link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'button primary'; link.textContent = 'Watch video'; videoContainer.append(link);
+  }
+  dialog.showModal();
+  const nativeVideo = videoContainer.querySelector('video');
+  if (nativeVideo) nativeVideo.play().catch(() => {});
+}
+
+samples.forEach(sample => {
+  const card = document.createElement('article');
+  card.className = 'work-card' + (sample.type === 'long' ? ' landscape' : ''); card.dataset.type = sample.type;
+  const playable = !!safeUrl(sample.url);
+  const frame = document.createElement(playable ? 'button' : 'div'); frame.className = 'sample-frame' + (playable ? ' video-trigger' : '');
+  if (playable) {
+    frame.type = 'button'; frame.setAttribute('aria-label', 'Play ' + sample.title);
+    const poster = safeUrl(sample.poster); if (poster) { const img = document.createElement('img'); img.src = poster.href; img.alt = ''; img.loading = 'lazy'; frame.append(img); }
+    const play = document.createElement('span'); play.className = 'play-icon'; play.textContent = '▶'; play.setAttribute('aria-hidden','true'); frame.append(play);
+    frame.addEventListener('click', () => openVideo(sample, frame));
+  } else {
+    frame.setAttribute('role','img'); frame.setAttribute('aria-label', sample.title + ' — blank video placeholder');
+    const cross = document.createElement('span'); cross.className = 'placeholder-cross'; cross.textContent = '+'; cross.setAttribute('aria-hidden','true'); frame.append(cross);
+  }
+  const label = document.createElement('span'); label.className = 'sample-label'; label.textContent = playable ? 'WATCH THE EDIT' : 'COMING SOON'; frame.append(label);
+  const ratio = document.createElement('span'); ratio.className = 'frame-format mono'; ratio.textContent = sample.type === 'long' ? '16:9' : '9:16'; frame.append(ratio);
+  const copy = document.createElement('div'); const title = document.createElement('h3'); title.textContent = sample.title; const meta = document.createElement('p'); meta.className = 'card-meta'; meta.textContent = sample.format + (playable ? '' : ' · Sample to be added'); copy.append(title,meta); card.append(frame,copy); grid.append(card);
+});
+
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-filter]').forEach(item => { const selected = item === button; item.classList.toggle('active', selected); item.setAttribute('aria-pressed', String(selected)); });
+  let count = 0;
+  grid.querySelectorAll('.work-card').forEach(card => { const visible = button.dataset.filter === 'all' || card.dataset.type === button.dataset.filter; card.hidden = !visible; if (visible) count++; });
+  document.getElementById('filter-status').textContent = count + ' portfolio slots shown';
+}));
+
+const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('navigation');
+function closeMenu() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+menuToggle.addEventListener('click', () => { const expanded = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded',String(expanded)); nav.classList.toggle('open',expanded); });
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if(event.key === 'Escape') closeMenu(); });
+document.getElementById('close-video').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => { videoContainer.querySelector('video')?.pause(); videoContainer.replaceChildren(); activeTrigger?.focus({preventScroll:true}); });
+dialog.addEventListener('click', event => { if(event.target === dialog) { const rect = dialog.getBoundingClientRect(); if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
+document.getElementById('year').textContent = new Date().getFullYear();
