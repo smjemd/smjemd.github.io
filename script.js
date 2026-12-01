@@ -1,5 +1,11 @@
 const grid = document.getElementById('work-grid');
 const samples = [...(window.portfolioConfig?.samples || []), ...(window.portfolioConfig?.additionalSamples || [])];
+const galleryOrder = window.portfolioConfig?.galleryOrder || [];
+const galleryRank = sample => {
+  const index = galleryOrder.indexOf(sample.title);
+  return index < 0 ? galleryOrder.length : index;
+};
+samples.sort((a, b) => galleryRank(a) - galleryRank(b));
 const dialog = document.getElementById('video-dialog');
 const videoContainer = document.getElementById('video-container');
 let activeTrigger = null;
