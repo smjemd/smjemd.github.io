@@ -8,7 +8,9 @@ Hosted on Vercel since 2026-11-30. Vercel project `javad-portfolio` in team `ema
 
 This is a plain HTML/CSS/JavaScript site served from the repository root (Other framework). No installation, build command, or environment variables are required. All fonts, images, scripts, and six videos are included locally.
 
-`site-config.js` controls four timeline samples and two additional gallery samples. `galleryOrder` controls Selected Work independently of the timeline. DeFocus leads both sections; Pavel Durov_01 remains the second gallery card. Preserve the hero artwork and scroll zoom, thumbnail-filled approach words, and responsive portrait timeline when editing.
+`site-config.js` controls four timeline samples and two additional gallery samples. `galleryOrder` controls Selected Work independently of the timeline. DeFocus leads both sections; Pavel Durov_01 remains the second gallery card. The site opens directly with the supplied pixel-art studio scene; the former name zoom and scrolling format rows were removed on 2026-12-04. Preserve the thumbnail-filled approach words and responsive portrait timeline when editing.
+
+`clients` in `site-config.js` accepts former-client entries with `name` and `image`. The cream-and-purple client strip appears below the opening when approved entries are supplied, and remains hidden when empty. No client names, endorsements or subscriber counts are fabricated.
 
 Vercel manages DNS for `javadcreate.top`. `www.javadcreate.top` redirects to the apex with HTTP 308. Both domains have automatic HTTPS certificates. Keep `CNAME` and `.nojekyll` as GitHub Pages recovery files; the prior ChatGPT Sites copy is also recovery only.
 

@@ -81,6 +81,21 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 }));
 
 const menuToggle = document.querySelector('.menu-toggle');
+const clientStrip = document.getElementById('clients');
+const clientList = document.getElementById('client-list');
+if (clientStrip && clientList) {
+  (window.portfolioConfig?.clients || []).forEach(client => {
+    const imageUrl = safeUrl(client.image);
+    if (!client.name || !imageUrl) return;
+    const item = document.createElement('li');
+    item.className = 'client-card';
+    const image = document.createElement('img');
+    image.src = imageUrl.href; image.alt = ''; image.width = 48; image.height = 48; image.loading = 'lazy';
+    const name = document.createElement('span'); name.textContent = client.name;
+    item.append(image, name); clientList.append(item);
+  });
+  clientStrip.hidden = !clientList.children.length;
+}
 const nav = document.getElementById('navigation');
 function closeMenu() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
 menuToggle.addEventListener('click', () => { const expanded = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded',String(expanded)); nav.classList.toggle('open',expanded); });

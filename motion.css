@@ -74,3 +74,22 @@ html{overflow-x:clip;scrollbar-color:var(--accent) var(--paper)}body{overflow-x:
  .sequence-timeline{grid-column:1;grid-row:5}
  .sequence-flow .sequence-pin{grid-template-rows:repeat(5,auto)}
 }
+
+/* The supplied studio scene is the opening view, with no pinned name zoom. */
+.hero.hero-opening{height:auto;min-height:0}
+.hero-opening .hero-pin{position:relative;min-height:620px}
+.hero-art,.hero-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-art{object-fit:cover;object-position:center}
+.hero-shade{background:linear-gradient(180deg,rgba(13,8,24,.35),rgba(13,8,24,.06) 40%,rgba(13,8,24,.75))}
+.hero-opening .hero-reel-copy{opacity:1;visibility:visible;z-index:1;max-width:750px}
+.hero-opening .hero-reel-copy h1{font-family:var(--display);font-size:clamp(42px,5vw,82px);font-weight:400;line-height:1.05;letter-spacing:-.015em;margin:20px 0 25px}
+.hero-opening .hero-reel-copy h1 em{font-size:1em;letter-spacing:-.065em}
+.clients-strip{background:var(--paper);border-bottom:1px solid var(--line);padding:30px 0 34px}
+.clients-strip[hidden]{display:none}
+.clients-inner{width:calc(100% - 112px);max-width:1440px;margin:auto}
+.clients-inner h2{font-family:'Courier New',monospace;font-size:.78rem;line-height:1.3;font-weight:700;letter-spacing:.055em;text-align:center;margin:0 0 20px;color:var(--muted)}
+.client-list{display:flex;justify-content:safe center;gap:14px;list-style:none;padding:4px 2px 12px;margin:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.client-card{display:flex;align-items:center;gap:12px;flex:none;padding:10px 24px 10px 10px;border:1px solid var(--line);border-radius:999px;background:#e8e0ed;color:var(--ink);font-size:.95rem;font-weight:700;line-height:1.3}
+.client-card img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:1px solid #32115720;background:var(--paper)}
+@media(max-width:1000px){.hero-opening .hero-reel-copy h1{font-size:clamp(40px,6vw,66px)}.clients-inner{width:calc(100% - 64px)}.client-list{justify-content:flex-start}}
+@media(max-width:700px){.hero-opening .hero-pin{min-height:600px}.hero-opening .hero-art{object-position:58% center}.hero-opening .hero-reel-copy h1{font-size:clamp(40px,11vw,62px)}.clients-inner{width:calc(100% - 40px)}.clients-strip{padding:24px 0}.client-card{font-size:.875rem;gap:10px;padding-right:20px}.client-card img{width:42px;height:42px}}

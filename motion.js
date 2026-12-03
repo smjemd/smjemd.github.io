@@ -126,94 +126,6 @@
   window.addEventListener('resize',scheduleSequenceSize,{passive:true});
   document.fonts.ready.then(scheduleSequenceSize);
 
-  // The supplied pixel artwork fills the name mask. Keep the existing zoom
-  // geometry and timing, then reveal the same artwork across the reel panel.
-  const canvas = $('#name-canvas');
-  const context = canvas.getContext('2d');
-  const heroState = { progress:0, intro:1 };
-  let heroLayout = null;
-  const heroArt = new Image();
-  heroArt.addEventListener('load', paintName);
-  heroArt.src = 'images/javad-editing-studio.webp';
-  function paintHeroArt(alpha = 1) {
-    if (!heroLayout || !heroArt.complete || !heroArt.naturalWidth) return false;
-    const {width,height} = heroLayout;
-    const fit = Math.max(width/heroArt.naturalWidth,height/heroArt.naturalHeight);
-    const imageWidth = heroArt.naturalWidth*fit;
-    const imageHeight = heroArt.naturalHeight*fit;
-    context.save();context.globalAlpha = alpha;
-    context.drawImage(heroArt,(width-imageWidth)/2,(height-imageHeight)/2,imageWidth,imageHeight);
-    context.restore();
-    return true;
-  }
-  function measureName() {
-    if (!context) return;
-    const pin = $('.hero-pin').getBoundingClientRect();
-    const hud = $('.hero-hud').getBoundingClientRect();
-    const copyElement = $('.hero-copy');
-    const width = pin.width, height = pin.height;
-    if (!width || !height) return;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width*ratio);canvas.height = Math.round(height*ratio);
-    context.setTransform(ratio,0,0,ratio,0,0);
-    const lines = width/height < .8 ? ['JAVAD','EMADI'] : ['JAVAD EMADI'];
-    context.font = '400 100px PortfolioDisplay';
-    const metrics = lines.map(line=>context.measureText(line));
-    const ascent = Math.max(...metrics.map(metric=>metric.actualBoundingBoxAscent || 75))/100;
-    const descent = Math.max(...metrics.map(metric=>metric.actualBoundingBoxDescent || 1))/100;
-    const cap = ascent+descent;
-    const top = hud.bottom-pin.top+24;
-    const bottom = height-parseFloat(getComputedStyle(copyElement).bottom)-copyElement.offsetHeight-25;
-    const available = Math.max(65,bottom-top);
-    const total = cap * (lines.length+(lines.length-1)*.06);
-    const size = Math.min(width*.92 / (Math.max(...metrics.map(metric=>metric.width))/100),available/total);
-    const blockTop = top+(available-total*size)/2;
-    const rows = lines.map((text,index)=>({text,x:(width-metrics[index].width/100*size)/2,y:blockTop+index*size*cap*1.06+ascent*size}));
-    // Find an opaque glyph close to the center of the last line, so the zoom
-    // never dives through empty space between letters.
-    const buffer = document.createElement('canvas');buffer.width=Math.ceil(width);buffer.height=Math.ceil(height);
-    const scan=buffer.getContext('2d',{willReadFrequently:true});scan.font=`400 ${size}px PortfolioDisplay`;scan.fillStyle='#000';
-    rows.forEach(row=>scan.fillText(row.text,row.x,row.y));
-    const pixels=scan.getImageData(0,0,buffer.width,buffer.height).data;
-    const last=rows.at(-1);let anchor={x:width*.5,y:last.y-size*cap*.5};let best=-Infinity;
-    for(let y=Math.max(0,Math.round(anchor.y-size*cap*.12));y<Math.min(height,anchor.y+size*cap*.12);y+=2){
-      let run=0;
-      for(let x=0;x<=buffer.width;x++){
-        if(x<buffer.width && pixels[(y*buffer.width+x)*4+3]>240)run++;
-        else if(run){const center=x-run/2;const score=run-Math.abs(center-width*.5)*.13;if(score>best){best=score;anchor={x:center,y};}run=0;}
-      }
-    }
-    heroLayout={width,height,size,rows,anchor,ratio};
-    document.documentElement.classList.add('canvas-ready');
-    paintName();
-  }
-  function paintName(){
-    if(!heroLayout || !context)return;
-    const {width,height,size,rows,anchor}=heroLayout;
-    const progress=heroState.progress;
-    const zoom=clamp((progress-.06)/.7);
-    const scale=Math.exp(Math.log(110)*zoom**3)*(1+.1*(1-heroState.intro));
-    const x=lerp(anchor.x,width/2,Math.min(1,zoom*1.4));
-    const y=lerp(anchor.y,height/2,Math.min(1,zoom*1.4));
-    context.clearRect(0,0,width,height);context.save();context.globalAlpha=heroState.intro;
-    context.translate(x,y);context.scale(scale,scale);context.translate(-anchor.x,-anchor.y);
-    context.fillStyle='#321157';context.font=`400 ${size}px PortfolioDisplay`;context.textBaseline='alphabetic';
-    rows.forEach(row=>context.fillText(row.text,row.x,row.y));context.restore();
-    context.save();context.globalCompositeOperation='source-atop';paintHeroArt();context.restore();
-    const blank=clamp((progress-.6)/.22);
-    if(blank){
-      const hasArt=paintHeroArt(blank);
-      context.save();context.globalAlpha=blank;
-      if(hasArt){
-        const shade=context.createLinearGradient(0,0,0,height);
-        shade.addColorStop(0,'rgba(13,8,24,.35)');shade.addColorStop(.4,'rgba(13,8,24,.06)');shade.addColorStop(1,'rgba(13,8,24,.75)');
-        context.fillStyle=shade;
-      }else context.fillStyle='#080808';
-      context.fillRect(0,0,width,height);context.restore();
-    }
-    $('.hero-pin').classList.toggle('is-expanded',progress>.72);
-  }
-
   // Keep ordinary anchor navigation working with the pinned scroll distances.
   $$('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
     const href=link.getAttribute('href');if(href.length<2)return;
@@ -245,12 +157,11 @@
       else{details.open=true;tween=gsap.fromTo(answer,{height:0},{height:answer.scrollHeight,duration:.6,ease:'expo.out',onComplete:()=>{answer.style.height='';ScrollTrigger.refresh();}});}
     });
   });
-  const resize=()=>{measureName();if(currentSample>=0)selectSample(currentSample,currentProgress);};
+  const resize=()=>{if(currentSample>=0)selectSample(currentSample,currentProgress);};
   window.addEventListener('resize',resize,{passive:true});
   document.fonts.ready.then(()=>{
-    measureName();
     if(animated)startMotion();else{
-      document.documentElement.classList.add('no-motion');$('#render-loader')?.remove();
+      document.documentElement.classList.add('no-motion');
       $$('.controls-row').forEach(row=>{row.style.setProperty('--value',row.dataset.value);row.querySelector('.controls-value').textContent=(+row.dataset.value*100).toFixed(1);});
     }
     activateChapter();
@@ -261,35 +172,6 @@
     lenis=new Lenis({duration:1.15,smoothWheel:true,wheelMultiplier:.9});
     lenis.on('scroll',()=>{ScrollTrigger.update();activateChapter();});
     gsap.ticker.add(time=>lenis.raf(time*1000));gsap.ticker.lagSmoothing(0);
-    const loader=$('#render-loader');let loaderDone=false;
-    const finish=()=>{if(loaderDone)return;loaderDone=true;loader?.remove();lenis.start();};
-    lenis.stop();setTimeout(finish,4200);
-    const frame={value:0};
-    const intro=gsap.timeline({defaults:{ease:'expo.out'}});
-    intro.to(frame,{value:120,duration:1.35,ease:'power2.inOut',onUpdate:()=>{$('#render-number') && ($('#render-number').textContent=pad(frame.value,4));$('#render-fill')?.style.setProperty('width',`${frame.value/1.2}%`);}})
-      .to('.loader-flash',{opacity:1,duration:.08,ease:'none'})
-      .set('.render-loader-inner',{opacity:0})
-      .to(loader,{opacity:0,duration:.35,ease:'power1.out',onComplete:finish})
-      .fromTo(heroState,{intro:0},{intro:1,duration:1.3,onUpdate:paintName},'<')
-      .from('.title-line>span',{yPercent:105,duration:1.1,stagger:.08},'<.1')
-      .from('.hero-intro>*,.hero-hud,.site-header',{y:18,opacity:0,duration:.9,stagger:.06},'<.15');
-    gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>`+=${innerHeight*1.75}`,scrub:.6,onUpdate:self=>{heroState.progress=self.progress;paintName();$('.hero-copy').inert=self.progress>.24;}}})
-      .to('.push-hint',{opacity:0,duration:.06},0)
-      .to('.hero-copy',{y:-60,opacity:0,duration:.22,ease:'power2.in'},.02)
-      .fromTo('.hero-reel-copy',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.12,ease:'power2.out'},.8)
-      .to({},{duration:.08});
-
-    const marquee=$$('.format-track').map((element,index)=>({element,x:0,direction:index?1:-1}));
-    gsap.ticker.add((time,delta)=>{
-      if(document.hidden)return;
-      const velocity=lenis.velocity||0;const boost=1+Math.min(6,Math.abs(velocity)*.25);
-      marquee.forEach(row=>{
-        const half=row.element.scrollWidth/2;if(!half)return;
-        row.x+=row.direction*.045*Math.min(delta,64)*boost;
-        if(row.x<=-half)row.x+=half;if(row.x>=0)row.x-=half;
-        row.element.style.transform=`translate3d(${row.x}px,0,0) skewX(${clamp(-velocity*.35,-10,10)}deg)`;
-      });
-    });
     const reel={progress:0};
     document.documentElement.style.setProperty('--sequence-scroll',`${100+Math.max(1,media.length)*62}svh`);
     gsap.to(reel,{progress:1,ease:'none',scrollTrigger:{trigger:'.sequence-section',start:'top top',end:()=>`+=${innerHeight*Math.max(1,media.length)*.62}`,scrub:.5,onRefresh:self=>{reelTrigger=self;},onEnter:self=>{reelTrigger=self;}},onUpdate:()=>{if(!$('.sequence-section').classList.contains('sequence-flow'))selectSample(Math.min(media.length-1,Math.floor(reel.progress*media.length)),reel.progress);}});
@@ -366,7 +248,7 @@
     }
     const modal=$('#video-dialog');modal.addEventListener('close',()=>lenis.start());
     const modalObserver=new MutationObserver(()=>{if(modal.open)lenis.stop();});modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
-    const menu=$('.menu-toggle');new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')==='true')lenis.stop();else if(!modal.open && loaderDone)lenis.start();}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+    const menu=$('.menu-toggle');new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')==='true')lenis.stop();else if(!modal.open)lenis.start();}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
     $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{gsap.set('.sample-frame',{clipPath:'inset(0% 0% 0% 0% round 10px)'});ScrollTrigger.refresh();}));
     ScrollTrigger.refresh();
   }

@@ -14,7 +14,6 @@
   <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="site-config.js" defer></script><script src="script.js" defer></script><script src="motion.js" defer></script>
 </head>
 <body>
-  <div class="render-loader" id="render-loader" aria-hidden="true"><div class="render-loader-inner"><div class="loader-rail mono"><span>JAVAD_EMADI.prproj</span><span>RENDERING</span></div><div class="loader-name">JAVAD<span>.</span></div><div class="render-bar"><i id="render-fill"></i></div><div class="loader-rail mono"><span>FRAME <b id="render-number">0000</b> / 0120</span><span>25 FPS</span></div></div><div class="loader-flash"></div></div>
   <div class="page-progress" aria-hidden="true"><i></i></div>
   <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
@@ -25,17 +24,18 @@
     <nav id="navigation" aria-label="Main navigation"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact" class="nav-contact">Let’s talk</a></nav>
   </header>
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title" data-chapter="home">
-      <div class="hero-pin">
-        <canvas id="name-canvas" aria-hidden="true"></canvas><div class="hero-name-static" aria-hidden="true">JAVAD EMADI</div>
+    <section class="hero hero-opening" id="home" aria-labelledby="hero-title" data-chapter="home">
+      <div class="hero-pin is-expanded">
+        <img class="hero-art" src="images/javad-editing-studio.webp" alt="Pixel-art illustration of Javad editing videos in his studio" width="1672" height="941" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
         <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="hero-hud mono"><span>PROGRAM / JAVAD_EMADI</span><span>SHORT-FORM · REELS · SHORTS</span></div>
-        <div class="hero-copy"><h1 id="hero-title"><span class="title-line"><span>SHORT FORM.</span></span><span class="title-line"><span>LONG <em>IMPACT.</em></span></span></h1><div class="hero-intro"><p>I’m Javad, a freelance video editor and former editor at Verdastudio. I turn raw footage into Reels, Shorts and clips with a clear hook and purposeful pacing.</p><div class="actions"><a class="button primary" href="#work">Explore the work</a><a class="button" href="https://calendly.com/smjemd/discovery-call" target="_blank" rel="noopener noreferrer">Book a call</a></div></div></div>
-        <div class="push-hint mono" aria-hidden="true"><span>SCROLL TO PUSH IN</span><i></i></div>
-        <div class="hero-reel-copy"><span class="eyebrow">SHOWREEL / COMING SOON</span><p>SMALL SCREEN.<br>BIG <em>STORIES.</em></p><a class="button" href="#work">Explore the timeline</a></div>
+        <div class="hero-reel-copy"><span class="eyebrow">SHOWREEL / COMING SOON</span><h1 id="hero-title">SMALL SCREEN.<br>BIG <em>STORIES.</em></h1><a class="button" href="#work">Explore the timeline</a></div>
       </div>
     </section>
-    <div class="moving-formats" aria-label="Reels, Shorts, podcast clips and talking-head videos"><div class="format-row"><div class="format-track"><span>REELS <i>✳</i> YOUTUBE SHORTS <i>✳</i> PODCAST CLIPS <i>✳</i> TALKING HEAD <i>✳</i> </span><span aria-hidden="true">REELS <i>✳</i> YOUTUBE SHORTS <i>✳</i> PODCAST CLIPS <i>✳</i> TALKING HEAD <i>✳</i> </span></div></div><div class="format-row outline-row" aria-hidden="true"><div class="format-track"><span>STORY <i>✳</i> RHYTHM <i>✳</i> CAPTIONS <i>✳</i> MOTION <i>✳</i> SOUND <i>✳</i> </span><span>STORY <i>✳</i> RHYTHM <i>✳</i> CAPTIONS <i>✳</i> MOTION <i>✳</i> SOUND <i>✳</i> </span></div></div></div>
+    <section class="clients-strip" id="clients" aria-labelledby="clients-title" hidden>
+      <div class="clients-inner"><h2 class="eyebrow" id="clients-title">FORMER CLIENTS</h2><ul class="client-list" id="client-list"></ul></div>
+    </section>
     <section class="sequence-section" id="work" aria-labelledby="sequence-title" data-chapter="work"><div class="sequence-pin section">
       <div class="section-rail"><span class="eyebrow">THE EDITING TIMELINE</span><span class="mono">SCROLL TO MOVE THE PLAYHEAD</span></div>
       <div class="sequence-head"><h2 id="sequence-title">THE WORK.<br>ON A TIMELINE.</h2><p>Short-form first. Scroll through the formats.<br> <span class="muted">Select a clip on the timeline, then press play.</span></p></div>
