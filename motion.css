@@ -93,3 +93,16 @@ html{overflow-x:clip;scrollbar-color:var(--accent) var(--paper)}body{overflow-x:
 .client-card img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:1px solid #32115720;background:var(--paper)}
 @media(max-width:1000px){.hero-opening .hero-reel-copy h1{font-size:clamp(40px,6vw,66px)}.clients-inner{width:calc(100% - 64px)}.client-list{justify-content:flex-start}}
 @media(max-width:700px){.hero-opening .hero-pin{min-height:600px}.hero-opening .hero-art{object-position:58% center}.hero-opening .hero-reel-copy h1{font-size:clamp(40px,11vw,62px)}.clients-inner{width:calc(100% - 40px)}.clients-strip{padding:24px 0}.client-card{font-size:.875rem;gap:10px;padding-right:20px}.client-card img{width:42px;height:42px}}
+/* Supplied client photos are framed in the page; original pixels are retained. */
+.client-card{gap:12px;padding:10px 22px 10px 10px;min-height:78px}
+.client-avatar{position:relative;display:block;width:56px;height:56px;flex:none;overflow:hidden;border-radius:50%;border:1px solid #32115720;background:#fff}
+.client-avatar img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;top:0;border:0;border-radius:0;background:transparent}
+.client-avatar[data-client="jake-verda"] img{width:125%;left:-18%;top:-13.5%}
+.client-avatar[data-client="jaffery"] img{width:200%;left:-55%;top:0}
+.client-avatar[data-client="hadidi"] img{width:150%;left:-24%;top:-12%}
+.client-avatar--logo img{position:static;width:100%;height:100%;object-fit:contain;padding:3px}
+.client-details{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.client-name{display:flex;align-items:center;gap:8px;font-size:.95rem;line-height:1.3}
+.client-role{font-size:.64rem;line-height:1.3;font-weight:400;padding:3px 6px;border-radius:20px;background:#3211570a;color:var(--muted)}
+.client-meta{font-size:.76rem;line-height:1.4;font-weight:400;color:var(--muted)}
+@media(max-width:700px){.client-card{gap:10px;padding-right:18px;min-height:72px}.client-avatar{width:50px;height:50px}.client-name{font-size:.9rem}.client-meta{font-size:.74rem}}

@@ -10,7 +10,7 @@ This is a plain HTML/CSS/JavaScript site served from the repository root (Other 
 
 `site-config.js` controls four timeline samples and two additional gallery samples. `galleryOrder` controls Selected Work independently of the timeline. DeFocus leads both sections; Pavel Durov_01 remains the second gallery card. The site opens directly with the supplied pixel-art studio scene; the former name zoom and scrolling format rows were removed on 2026-12-04. Preserve the thumbnail-filled approach words and responsive portrait timeline when editing.
 
-`clients` in `site-config.js` accepts former-client entries with `name` and `image`. The cream-and-purple client strip appears below the opening when approved entries are supplied, and remains hidden when empty. No client names, endorsements or subscriber counts are fabricated.
+`clients` in `site-config.js` accepts former-client entries with `id`, `name`, `image`, optional `role`, audience `detail` and `logo`. The cream-and-purple client strip sits below the opening. Its supplied portraits are framed with CSS while their original files stay intact; logos use contain sizing. Current entries: Jake Verda (600K YouTube subscribers), Jaffery (writer, 300K Instagram followers), Kavak Studio, and Hadidi (writer, 100K Instagram followers). Names and audience counts were supplied by Javad on 2026-12-04; they were not independently verified. Do not invent endorsements, badges or audience figures.
 
 Vercel manages DNS for `javadcreate.top`. `www.javadcreate.top` redirects to the apex with HTTP 308. Both domains have automatic HTTPS certificates. Keep `CNAME` and `.nojekyll` as GitHub Pages recovery files; the prior ChatGPT Sites copy is also recovery only.
 

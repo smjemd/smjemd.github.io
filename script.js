@@ -89,10 +89,24 @@ if (clientStrip && clientList) {
     if (!client.name || !imageUrl) return;
     const item = document.createElement('li');
     item.className = 'client-card';
+    const avatar = document.createElement('span');
+    avatar.className = 'client-avatar' + (client.logo ? ' client-avatar--logo' : '');
+    avatar.dataset.client = client.id || '';
     const image = document.createElement('img');
-    image.src = imageUrl.href; image.alt = ''; image.width = 48; image.height = 48; image.loading = 'lazy';
-    const name = document.createElement('span'); name.textContent = client.name;
-    item.append(image, name); clientList.append(item);
+    image.src = imageUrl.href; image.alt = ''; image.width = 56; image.height = 56; image.loading = 'lazy';
+    avatar.append(image);
+    const copy = document.createElement('span'); copy.className = 'client-details';
+    const name = document.createElement('strong'); name.className = 'client-name'; name.textContent = client.name;
+    if (client.role) {
+      const role = document.createElement('span'); role.className = 'client-role'; role.textContent = client.role;
+      name.append(role);
+    }
+    copy.append(name);
+    if (client.detail) {
+      const detail = document.createElement('span'); detail.className = 'client-meta'; detail.textContent = client.detail;
+      copy.append(detail);
+    }
+    item.append(avatar, copy); clientList.append(item);
   });
   clientStrip.hidden = !clientList.children.length;
 }

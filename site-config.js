@@ -1,6 +1,11 @@
 // Approved portfolio samples. Empty URLs keep the remaining frames blank.
 window.portfolioConfig = {
-  clients: [],
+  clients: [
+    { id: 'jake-verda', name: 'Jake Verda', image: '/images/clients/jake-verda.png', detail: '600K YouTube subscribers' },
+    { id: 'jaffery', name: 'Jaffery', role: 'Writer', image: '/images/clients/jaffery.jpg', detail: '300K Instagram followers' },
+    { id: 'kavak-studio', name: 'Kavak Studio', image: '/images/clients/kavak-studio.jpg', logo: true },
+    { id: 'hadidi', name: 'Hadidi', role: 'Writer', image: '/images/clients/hadidi.jpg', detail: '100K Instagram followers' }
+  ],
   samples: [
     { title: 'DeFocus', format: 'Reel / 9:16 · 27 sec', type: 'short', url: '/videos/defocus.mp4', poster: '/images/defocus.webp', description: 'Reel · 27 seconds' },
     { title: 'Jay_Shatty_Trailer', format: 'Podcast Clip / 9:16 · 56 sec', type: 'short', url: '/videos/jay-shatty-trailer.mp4', poster: '/images/jay-shatty-trailer.webp', description: 'Podcast Clip · 56 seconds' },
