@@ -106,3 +106,18 @@ html{overflow-x:clip;scrollbar-color:var(--accent) var(--paper)}body{overflow-x:
 .client-role{font-size:.64rem;line-height:1.3;font-weight:400;padding:3px 6px;border-radius:20px;background:#3211570a;color:var(--muted)}
 .client-meta{font-size:.76rem;line-height:1.4;font-weight:400;color:var(--muted)}
 @media(max-width:700px){.client-card{gap:10px;padding-right:18px;min-height:72px}.client-avatar{width:50px;height:50px}.client-name{font-size:.9rem}.client-meta{font-size:.74rem}}
+/* Automatic full-width client marquee; keep the approved mobile card sizing. */
+.clients-inner{width:100%;max-width:none}
+.clients-heading{position:relative;display:flex;align-items:center;justify-content:center;max-width:1440px;width:calc(100% - 112px);min-height:32px;margin:0 auto 20px}
+.clients-heading h2{margin:0}
+.clients-toggle{position:absolute;right:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:.75rem;line-height:1.3;padding:7px 14px;cursor:pointer}
+.clients-toggle:hover{background:#e8e0ed}
+.clients-toggle[hidden]{display:none}
+.clients-window{overflow:hidden;width:100%;mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.clients-track{display:flex;width:max-content;animation:client-pan var(--client-duration,36s) linear infinite;will-change:transform}
+.clients-track .client-list{flex:none;width:max-content;gap:20px;justify-content:flex-start;overflow:visible;padding:4px 20px 4px 0;margin:0;scrollbar-width:none}
+.clients-strip.is-paused .clients-track{animation-play-state:paused}
+@keyframes client-pan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--client-distance,0px)),0,0)}}
+@media(min-width:701px){.clients-strip{padding:38px 0 42px}.clients-track .client-card{min-height:114px;gap:18px;padding:16px 32px 16px 16px}.clients-track .client-avatar{width:80px;height:80px}.clients-track .client-details{gap:7px}.clients-track .client-name{font-size:1.25rem;gap:10px}.clients-track .client-role{font-size:.75rem;padding:4px 8px}.clients-track .client-meta{font-size:.94rem}.clients-track .client-avatar--logo img{padding:5px}}
+@media(max-width:700px){.clients-heading{width:calc(100% - 40px);margin-bottom:16px}.clients-window{mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent)}.clients-track .client-list{gap:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.clients-track{animation:none;transform:none;will-change:auto}.clients-window{overflow-x:auto}.clients-track [data-client-copy]{display:none}}

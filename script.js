@@ -109,6 +109,40 @@ if (clientStrip && clientList) {
     item.append(avatar, copy); clientList.append(item);
   });
   clientStrip.hidden = !clientList.children.length;
+  if (clientList.children.length) {
+    const viewport = clientStrip.querySelector('.clients-window');
+    const track = clientStrip.querySelector('.clients-track');
+    const pauseButton = clientStrip.querySelector('.clients-toggle');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const fillClientTrack = () => {
+      track.querySelectorAll('[data-client-copy]').forEach(copy => copy.remove());
+      const distance = clientList.getBoundingClientRect().width;
+      if (!distance) return;
+      // Include enough complete copies to fill even an ultrawide viewport at the loop boundary.
+      const copies = Math.ceil(viewport.clientWidth / distance);
+      for (let index = 0; index < copies; index++) {
+        const copy = clientList.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.dataset.clientCopy = '';
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+        track.append(copy);
+      }
+      track.style.setProperty('--client-distance', `${distance}px`);
+      track.style.setProperty('--client-duration', `${distance / (innerWidth <= 700 ? 26 : 38)}s`);
+      pauseButton.hidden = reducedMotion.matches;
+    };
+    pauseButton.addEventListener('click', () => {
+      const paused = clientStrip.classList.toggle('is-paused');
+      pauseButton.textContent = paused ? 'Play' : 'Pause';
+      pauseButton.setAttribute('aria-pressed', String(paused));
+      pauseButton.setAttribute('aria-label', paused ? 'Resume client scrolling' : 'Pause client scrolling');
+    });
+    new ResizeObserver(fillClientTrack).observe(viewport);
+    reducedMotion.addEventListener('change', fillClientTrack);
+    document.fonts.ready.then(fillClientTrack);
+  }
 }
 const nav = document.getElementById('navigation');
 function closeMenu() { nav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
