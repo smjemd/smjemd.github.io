@@ -6,135 +6,31 @@
   const $$ = selector => [...document.querySelectorAll(selector)];
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const lerp = (a, b, progress) => a + (b - a) * progress;
-  const pad = (value, digits = 2) => String(Math.floor(value)).padStart(digits, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animated = Boolean(window.gsap && window.ScrollTrigger && window.Lenis && !reduced);
-  const descriptions = [
-    'Vertical edits with a strong opening and a clear story.',
-    'Focused moments from longer conversations.',
-    'Clear ideas, purposeful motion and readable captions.'
-  ];
-  const media = window.portfolioConfig?.samples || [];
   let lenis = null;
-  let reelTrigger = null;
-  let currentSample = -1;
-  let currentProgress = 0;
-  const sequenceButtons = [];
-  let sequenceSizeFrame = 0;
-  const timecode = seconds => {
-    const frames = Math.floor(Math.max(0, seconds) * 25);
-    return `${pad(frames / 90000)}:${pad(frames / 1500 % 60)}:${pad(frames / 25 % 60)}:${pad(frames % 25)}`;
-  };
 
   function scrollTo(target, options = {}) {
     if (lenis) lenis.scrollTo(target, { duration: 1.4, ...options });
-    else if (typeof target === 'number') window.scrollTo({top:target,behavior:reduced?'instant':'smooth'});
-    else target.scrollIntoView({behavior:reduced?'instant':'smooth'});
+    else window.scrollTo({top:target + (options.offset || 0),behavior:reduced || options.immediate ? 'instant' : 'smooth'});
   }
 
-  function selectSample(index, progress = currentProgress) {
-    currentProgress = progress;
-    const lane = $('#sequence-clips');
-    const host = $('.sequence-timeline');
-    const laneRect = lane.getBoundingClientRect();
-    const hostRect = host.getBoundingClientRect();
-    $('.sequence-playhead').style.left = `${laneRect.left - hostRect.left + clamp(progress) * laneRect.width}px`;
-    $('#sequence-time').textContent = timecode(progress * 40);
-    $('#monitor-time').textContent = timecode(progress * 40);
-    if (index === currentSample || !media[index]) return;
-    const previous = currentSample;
-    currentSample = index;
-    const sample = media[index];
-    $('#sequence-index').textContent = pad(index + 1);
-    $('#sequence-name').textContent = sample.title;
-    $('#sequence-description').textContent = sample.description || descriptions[index] || sample.format;
-    $('#sequence-ratio').textContent = sample.type === 'long' ? '16:9' : '9:16';
-    $('#monitor-format').textContent = sample.format.toUpperCase();
-    $('.monitor-safe').style.aspectRatio = sample.type === 'long' ? '16/9' : '9/16';
-    sequenceButtons.forEach((button, i) => {
-      button.classList.toggle('is-on', index === i);
-      button.setAttribute('aria-pressed', String(index === i));
-    });
-    const container = $('#monitor-media');
-    container.replaceChildren();
-    const poster = safeUrl(sample.poster);
-    $('.sequence-monitor').classList.toggle('has-poster', Boolean(poster));
-    if (poster) {
-      const image = document.createElement('img');image.src = poster.href;image.alt = '';container.append(image);
-    }
-    const playable = Boolean(safeUrl(sample.url));
-    $('.sequence-monitor').classList.toggle('is-playable', playable);
-    $('.monitor-play').hidden = !playable;
-    $('.monitor-play').setAttribute('aria-label', 'Play ' + sample.title + ' from timeline');
-    $('.monitor-status').textContent = 'VIDEO SAMPLE / COMING SOON';
-    scheduleSequenceSize();
-    if (animated && previous >= 0) {
-      gsap.fromTo('.monitor-flash',{opacity:.75},{opacity:0,duration:.32,ease:'power2.out'});
-      gsap.fromTo(['.sequence-copy h3','.sequence-count b'],{yPercent:40,opacity:0},{yPercent:0,opacity:1,duration:.5,ease:'expo.out',stagger:.04,overwrite:true});
-    }
-  }
-
-  media.forEach((sample, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';button.textContent = sample.title;button.setAttribute('aria-label', `Go to ${sample.title}`);
-    button.addEventListener('click', () => {
-      const progress = (index + .5) / media.length;
-      if (reelTrigger && animated && !$('.sequence-section').classList.contains('sequence-flow')) {
-        ScrollTrigger.refresh();
-        selectSample(index,progress);
-        const target = $('.sequence-section').getBoundingClientRect().top + scrollY + innerHeight * Math.max(1,media.length) * .62 * progress;
-        scrollTo(target,{duration:1.1});
-      }
-      else selectSample(index,progress);
-    });
-    sequenceButtons.push(button);$('#sequence-clips').append(button);
-  });
-  $('.monitor-play').addEventListener('click', () => {
-    const sample = media[currentSample];
-    if (sample && safeUrl(sample.url)) openVideo(sample, $('.monitor-play'));
-  });
-  if (media.length) {
-    $('.sequence-count>span').textContent = '/ ' + pad(media.length);
-    selectSample(0,0);
-  }
-
-  // Size the preview from the space left after the timeline and mobile copy.
-  // Very short windows use normal document flow so controls stay reachable.
-  function sizeSequencePreview(){
-    const section=$('.sequence-section'),pin=$('.sequence-pin');
-    const mobile=matchMedia('(max-width:700px)').matches;
-    const flow=reduced||innerHeight<580;
-    section.classList.toggle('sequence-flow',flow);
-    const style=getComputedStyle(pin),gap=parseFloat(style.rowGap)||0;
-    const availableWidth=pin.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
-    let availableHeight=pin.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-$('.sequence-timeline').offsetHeight-gap;
-    if(mobile)availableHeight-=$('.sequence-pin>.section-rail').offsetHeight+$('.sequence-head').offsetHeight+$('.sequence-body').offsetHeight+gap*3;
-    if(flow)availableHeight=Math.min(400,Math.max(240,innerHeight*.7));
-    const ratio=media[currentSample]?.type==='long'?16/9:9/16;
-    const width=Math.max(1,Math.min(Math.max(100,availableHeight)*ratio,availableWidth*(mobile?1:.42)));
-    const height=width/ratio;
-    for(const [name,value] of [['--preview-width',width],['--preview-height',height]]){
-      const next=value.toFixed(2)+'px';if(pin.style.getPropertyValue(name)!==next)pin.style.setProperty(name,next);
-    }
-  }
-  function scheduleSequenceSize(){
-    if(sequenceSizeFrame)return;
-    sequenceSizeFrame=requestAnimationFrame(()=>{sequenceSizeFrame=0;sizeSequencePreview();});
-  }
-  const sequenceObserver=new ResizeObserver(scheduleSequenceSize);
-  ['.sequence-pin','.sequence-head','.sequence-body','.sequence-timeline'].forEach(selector=>sequenceObserver.observe($(selector)));
-  window.addEventListener('resize',scheduleSequenceSize,{passive:true});
-  document.fonts.ready.then(scheduleSequenceSize);
-
-  // Keep ordinary anchor navigation working with the pinned scroll distances.
+  // Work links now jump directly to Selected Work.
   $$('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
     const href=link.getAttribute('href');if(href.length<2)return;
     const target=$(href);if(!target)return;
     event.preventDefault();
     const destination=target.id==='home'?0:target.getBoundingClientRect().top+window.scrollY;
-    scrollTo(destination,{offset:target.closest('.pin-spacer')?0:-95});
+    scrollTo(destination,{offset:-95,immediate:target.id==='samples'});
     if(location.hash!==href)history.replaceState(null,'',href);
   }));
+
+  document.fonts.ready.then(()=>{
+    if (location.hash === '#work' || location.hash === '#approach') {
+      scrollTo($('#samples').getBoundingClientRect().top + scrollY, {offset:-95,immediate:true});
+      history.replaceState(null,'','#samples');
+    }
+  });
 
   function activateChapter(){
     const sections=$$('[data-chapter]');let chapter='home';
@@ -157,8 +53,6 @@
       else{details.open=true;tween=gsap.fromTo(answer,{height:0},{height:answer.scrollHeight,duration:.6,ease:'expo.out',onComplete:()=>{answer.style.height='';ScrollTrigger.refresh();}});}
     });
   });
-  const resize=()=>{if(currentSample>=0)selectSample(currentSample,currentProgress);};
-  window.addEventListener('resize',resize,{passive:true});
   document.fonts.ready.then(()=>{
     if(animated)startMotion();else{
       document.documentElement.classList.add('no-motion');
@@ -172,30 +66,6 @@
     lenis=new Lenis({duration:1.15,smoothWheel:true,wheelMultiplier:.9});
     lenis.on('scroll',()=>{ScrollTrigger.update();activateChapter();});
     gsap.ticker.add(time=>lenis.raf(time*1000));gsap.ticker.lagSmoothing(0);
-    const reel={progress:0};
-    document.documentElement.style.setProperty('--sequence-scroll',`${100+Math.max(1,media.length)*62}svh`);
-    gsap.to(reel,{progress:1,ease:'none',scrollTrigger:{trigger:'.sequence-section',start:'top top',end:()=>`+=${innerHeight*Math.max(1,media.length)*.62}`,scrub:.5,onRefresh:self=>{reelTrigger=self;},onEnter:self=>{reelTrigger=self;}},onUpdate:()=>{if(!$('.sequence-section').classList.contains('sequence-flow'))selectSample(Math.min(media.length-1,Math.floor(reel.progress*media.length)),reel.progress);}});
-    gsap.from('.sequence-monitor,.sequence-body,.sequence-timeline',{y:60,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.sequence-section',start:'top 75%',once:true}});
-    const scenes=$$('.feel-scene');const steps=$$('.feel-steps i');let activeScene=0;
-    function showScene(index){
-      if(index===activeScene)return;const direction=index>activeScene?1:-1;
-      scenes[activeScene].classList.remove('is-on');activeScene=index;const scene=scenes[index];scene.classList.add('is-on');
-      steps.forEach((step,i)=>step.classList.toggle('is-on',i===index));
-      gsap.fromTo('.feel-flash',{opacity:.9},{opacity:0,duration:.28,ease:'power2.out',overwrite:true});
-      gsap.fromTo(scene.querySelector('.feel-word'),{x:40*direction,skewX:-8*direction,scale:1.06},{x:0,skewX:0,scale:1,duration:.5,ease:'expo.out',overwrite:true});
-      gsap.fromTo(scene.querySelector('.feel-caption'),{y:20,opacity:0},{y:0,opacity:1,duration:.6,ease:'expo.out',delay:.05,overwrite:true});
-    }
-    // Read the current sticky-section position, including after anchor navigation.
-    // Keep the same 210%-viewport span and three equal animation stages.
-    const updateFeel=()=>{
-      const progress=clamp(-$('.feel-section').getBoundingClientRect().top/(innerHeight*2.1));
-      $('#feel-frame').textContent=pad(1+progress*124,4);
-      showScene(Math.min(2,Math.floor(progress*3)));
-    };
-    window.addEventListener('scroll',updateFeel,{passive:true});
-    window.addEventListener('resize',updateFeel,{passive:true});
-    updateFeel();
-
     // Clip each heading word and lift it independently as in the recording.
     $$('h2:not(.sr-only)').forEach(heading=>{
       const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);

@@ -121,3 +121,5 @@ html{overflow-x:clip;scrollbar-color:var(--accent) var(--paper)}body{overflow-x:
 @media(min-width:701px){.clients-strip{padding:38px 0 42px}.clients-track .client-card{min-height:114px;gap:18px;padding:16px 32px 16px 16px}.clients-track .client-avatar{width:80px;height:80px}.clients-track .client-details{gap:7px}.clients-track .client-name{font-size:1.25rem;gap:10px}.clients-track .client-role{font-size:.75rem;padding:4px 8px}.clients-track .client-meta{font-size:.94rem}.clients-track .client-avatar--logo img{padding:5px}}
 @media(max-width:700px){.clients-heading{width:calc(100% - 40px);margin-bottom:16px}.clients-window{mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent)}.clients-track .client-list{gap:14px;padding-right:14px}}
 @media(prefers-reduced-motion:reduce){.clients-track{animation:none;transform:none;will-change:auto}.clients-window{overflow-x:auto}.clients-track [data-client-copy]{display:none}}
+.client-avatar[data-client="verda-studio"]{background:#000}
+.client-avatar[data-client="verda-studio"] img{padding:0}
