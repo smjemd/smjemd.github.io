@@ -3,7 +3,7 @@ window.portfolioConfig = {
   clients: [
     { id: 'jake-verda', name: 'Jake Verda', image: '/images/clients/jake-verda.png', detail: '600K YouTube subscribers' },
     { id: 'jaffery', name: 'Jaffery', role: 'Writer', image: '/images/clients/jaffery.jpg', detail: '300K Instagram followers' },
-    { id: 'kavak-studio', name: 'Kavak Studio', image: '/images/clients/kavak-studio.jpg', logo: true },
+    { id: 'kavak-studio', name: 'Kaavak Studio', image: '/images/clients/kavak-studio.jpg', logo: true },
     { id: 'hadidi', name: 'Hadidi', role: 'Writer', image: '/images/clients/hadidi.jpg', detail: '100K Instagram followers' },
     { id: 'verda-studio', name: 'Verda Studio', image: '/images/clients/verda-studio.png', logo: true }
   ],
