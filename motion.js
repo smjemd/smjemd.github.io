@@ -56,7 +56,6 @@
   document.fonts.ready.then(()=>{
     if(animated)startMotion();else{
       document.documentElement.classList.add('no-motion');
-      $$('.controls-row').forEach(row=>{row.style.setProperty('--value',row.dataset.value);row.querySelector('.controls-value').textContent=(+row.dataset.value*100).toFixed(1);});
     }
     activateChapter();
   });
@@ -77,12 +76,9 @@
     });
     gsap.set('.sample-frame',{clipPath:'inset(100% 0% 0% 0% round 10px)'});
     ScrollTrigger.batch('.sample-frame',{start:'top 90%',once:true,onEnter:batch=>gsap.to(batch,{clipPath:'inset(0% 0% 0% 0% round 10px)',duration:1.3,ease:'expo.out',stagger:.09})});
-    ['.service-list article','.about-copy>p,.tool-chips,.edit-controls','.quote-note,.contact-right>*'].forEach(selector=>{
+    ['.service-list article','.about-details>p,.tool-chips','.quote-note,.contact-right>*'].forEach(selector=>{
       ScrollTrigger.batch(selector,{start:'top 90%',once:true,onEnter:batch=>gsap.fromTo(batch,{y:45,opacity:0},{y:0,opacity:1,duration:1,ease:'expo.out',stagger:.08,overwrite:'auto'})});
     });
-    ScrollTrigger.create({trigger:'.edit-controls',start:'top 80%',once:true,onEnter:()=>$$('.controls-row').forEach((row,index)=>{
-      const state={value:0};gsap.to(state,{value:+row.dataset.value,duration:1.6,delay:.15+index*.15,ease:'expo.inOut',onUpdate:()=>{row.style.setProperty('--value',state.value);row.querySelector('.controls-value').textContent=(state.value*100).toFixed(1);}});
-    })});
     gsap.fromTo('.contact-marquee',{scale:.82,yPercent:10},{scale:1,yPercent:0,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'top 20%',scrub:.5}});
     gsap.fromTo('.footer-name',{yPercent:30},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.site-footer',start:'top bottom',end:'bottom bottom',scrub:.5}});
 

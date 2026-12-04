@@ -123,3 +123,10 @@ html{overflow-x:clip;scrollbar-color:var(--accent) var(--paper)}body{overflow-x:
 @media(prefers-reduced-motion:reduce){.clients-track{animation:none;transform:none;will-change:auto}.clients-window{overflow-x:auto}.clients-track [data-client-copy]{display:none}}
 .client-avatar[data-client="verda-studio"]{background:#000}
 .client-avatar[data-client="verda-studio"] img{padding:0}
+
+/* About: shared top/bottom edges for the portrait and two text groups. */
+.about-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0;align-self:stretch}
+.about .about-intro h2{margin-bottom:0}
+.about-details>.text-link{display:inline-block;vertical-align:bottom}
+@media(min-width:701px){.about{align-items:stretch}.about .portrait{display:flex;flex-direction:column;align-self:stretch;width:100%;min-width:0;aspect-ratio:1/1.07}.about .portrait>img{flex:1;min-height:0;height:0;aspect-ratio:auto;object-fit:cover}.about .portrait-caption{flex-shrink:0}}
+@media(max-width:700px){.about-copy{gap:24px}.about .about-intro h2{margin-bottom:0}}

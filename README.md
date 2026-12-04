@@ -14,6 +14,8 @@ This is a plain HTML/CSS/JavaScript site served from the repository root (Other 
 
 The client row scrolls automatically in a seamless repeating loop. Desktop uses larger cards and 80px portraits; mobile retains 50px portraits and 72px cards. The measured group width determines both loop distance and the number of copies needed to fill the viewport. Copies are hidden from assistive tools. A Pause/Play control is available, and reduced-motion preference disables autoplay while retaining access to all five clients.
 
+About uses equal-height desktop portrait/text columns with shared top and bottom edges. The Effect Controls box and its JavaScript animation were removed at Javad's request on 2026-12-04. The heading and biography/links remain; mobile retains the stacked layout. Do not restore the removed controls.
+
 Vercel manages DNS for `javadcreate.top`. `www.javadcreate.top` redirects to the apex with HTTP 308. Both domains have automatic HTTPS certificates. Keep `CNAME` and `.nojekyll` as GitHub Pages recovery files; the prior ChatGPT Sites copy is also recovery only.
 
 Third-party components retain their included licenses. No general license to reuse portfolio videos or images is granted.
