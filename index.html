@@ -10,8 +10,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="images/javad-editing-studio.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="application.css">
-  <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="site-config.js" defer></script><script src="script.js" defer></script><script src="motion.js" defer></script><script src="application.js" defer></script>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="application.css"><link rel="stylesheet" href="booking.css">
+  <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script><script src="site-config.js" defer></script><script src="script.js" defer></script><script src="motion.js" defer></script><script src="application.js" defer></script><script type="module" src="booking.mjs"></script>
 </head>
 <body>
   <div class="page-progress" aria-hidden="true"><i></i></div>
@@ -73,6 +73,27 @@
         <noscript><p class="application-note">Please enable JavaScript to send this form, or email <a href="mailto:javadcreate@gmail.com">javadcreate@gmail.com</a>.</p></noscript>
       </form>
     </section>
+    <section class="booking section" id="book-call" aria-labelledby="booking-title">
+      <header class="booking-heading"><span class="eyebrow">Book a call</span><h2 id="booking-title">Every collaboration<br>starts with a call.</h2><p>Pick a day and a time that suits you. The calendar opens right here on the page.</p></header>
+      <div class="booking-card">
+        <div class="booking-intro">
+          <div class="booking-host"><img src="images/javad-emadi-portrait.webp" alt="Javad Emadi" width="50" height="50" loading="lazy"><div><strong>Intro call with Javad</strong><span>30 min · Video call</span></div></div>
+          <h3>We’ll plan your first<br>Shorts together.</h3>
+          <ul><li>Your channel, your goals and where Shorts can take you</li><li>Your references and the editing style you want</li><li>Your monthly package, price per video and trial edit</li></ul>
+          <div class="booking-badges"><span>30 minutes</span><span>Required before we start</span></div>
+        </div>
+        <div class="booking-picker">
+          <div class="booking-picker-heading"><h3>Pick a day</h3><span id="booking-month"></span></div>
+          <div class="booking-days" id="booking-days" aria-label="Choose a date for your call"></div>
+          <a class="button primary booking-all" href="https://calendly.com/smjemd/discovery-call" target="_blank" rel="noopener noreferrer" data-calendar-popup>See all available times</a>
+          <p class="booking-note">Open times appear in the next step. You’ll get a confirmation by email.</p>
+          <a class="booking-direct" href="https://calendly.com/smjemd/discovery-call" target="_blank" rel="noopener noreferrer">Open Calendly in a new tab</a>
+          <p class="booking-status" id="booking-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <noscript><p class="booking-note">Use the link above to choose a day and time on Calendly.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <div class="booking-loader" id="booking-loader" role="status" aria-label="Loading booking calendar" hidden><span></span><span></span><span></span><span class="sr-only">Loading booking calendar…</span></div>
     <section class="faq section" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">BEFORE<br>WE <em>START.</em></h2><div class="faq-list"><details><summary>What should I send you?</summary><p>Your footage, the platform you’re posting on, your goal, any brand assets and a reference or two. If you’re unsure about the direction, we can discuss it on a call.</p></details><details><summary>Can you edit a series of short videos?</summary><p>Yes. Share your planned volume and posting schedule so we can discuss a consistent editing style and a realistic delivery plan.</p></details><details><summary>How much does an edit cost?</summary><p>The quote depends on the footage, finished length, complexity and number of videos. Send the brief or book a discovery call to discuss the scope.</p></details><details><summary>What about turnaround and revisions?</summary><p>We’ll agree on delivery dates and revision scope before the project starts, based on the work involved and current availability.</p></details><details><summary>Do you also edit long-form content?</summary><p>Yes. Alongside short-form, I edit English-language YouTube videos with a focus on clear storytelling and purposeful pacing.</p></details></div></section>
     <section class="contact section frame" data-chapter="contact" id="contact" aria-labelledby="contact-title"><div class="section-rail"><span class="eyebrow">YOUR NEXT EDIT STARTS HERE</span><span class="mono">LET’S MAKE SOMETHING</span></div><div class="contact-marquee" aria-hidden="true">LET’S CUT.</div><div class="contact-body"><h2 id="contact-title">GOT THE<br>FOOTAGE?<br><em>LET’S TALK.</em></h2><div class="contact-right"><p>Tell me what you’re making.<br>We’ll take it from there.</p><a class="button primary" data-booking href="https://calendly.com/smjemd/discovery-call" target="_blank" rel="noopener noreferrer">Book a discovery call</a><a class="email-link" href="mailto:javadcreate@gmail.com">javadcreate@gmail.com</a><div class="socials"><a href="https://www.instagram.com/javadcreates/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/javad-emadi-0b3a582a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@Javadcreate" target="_blank" rel="noopener noreferrer">YouTube</a></div><span class="contact-note mono">WORKING REMOTELY · ENGLISH-LANGUAGE CONTENT</span></div></div></section>
   </main>

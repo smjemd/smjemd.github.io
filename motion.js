@@ -92,8 +92,9 @@
       const root=document.documentElement;
       const cursorMedia=matchMedia('(hover:hover) and (pointer:fine)');
       const hideCursor=()=>{root.classList.remove('custom-cursor-active');dot.classList.remove('is-on');ring.classList.remove('is-on');};
+      window.addEventListener('booking:toggle',event=>{if(event.detail.open)hideCursor();});
       window.addEventListener('pointermove',event=>{
-        if(event.pointerType==='touch'||!cursorMedia.matches){hideCursor();return;}
+        if(event.pointerType==='touch'||!cursorMedia.matches||root.classList.contains('booking-open')){hideCursor();return;}
         target={x:event.clientX,y:event.clientY};
         if(!root.classList.contains('custom-cursor-active')){position={...target};gsap.set(ring,position);}
         moveX(target.x);moveY(target.y);dot.classList.add('is-on');ring.classList.add('is-on');root.classList.add('custom-cursor-active');
@@ -114,9 +115,12 @@
         button.addEventListener('pointerleave',()=>gsap.to(button,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)',overwrite:true}));
       });
     }
-    const modal=$('#video-dialog');modal.addEventListener('close',()=>lenis.start());
-    const modalObserver=new MutationObserver(()=>{if(modal.open)lenis.stop();});modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
-    const menu=$('.menu-toggle');new MutationObserver(()=>{if(menu.getAttribute('aria-expanded')==='true')lenis.stop();else if(!modal.open)lenis.start();}).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+    const modal=$('#video-dialog'),menu=$('.menu-toggle');
+    const syncScrollLock=()=>{if(modal.open||menu.getAttribute('aria-expanded')==='true'||document.documentElement.classList.contains('booking-open'))lenis.stop();else lenis.start();};
+    modal.addEventListener('close',syncScrollLock);
+    new MutationObserver(syncScrollLock).observe(modal,{attributes:true,attributeFilter:['open']});
+    new MutationObserver(syncScrollLock).observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+    window.addEventListener('booking:toggle',syncScrollLock);
     $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{gsap.set('.sample-frame',{clipPath:'inset(0% 0% 0% 0% round 10px)'});ScrollTrigger.refresh();}));
     ScrollTrigger.refresh();
   }
